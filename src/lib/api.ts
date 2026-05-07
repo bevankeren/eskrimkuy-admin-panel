@@ -1,4 +1,4 @@
-const N8N_BASE = process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL || "";
+const N8N_BASE = process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL || "https://bevanalqa.app.n8n.cloud/webhook";
 
 export interface DashboardData {
   total_pelanggan: number;
