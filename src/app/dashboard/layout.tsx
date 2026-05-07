@@ -1,10 +1,11 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { getStoredAdmin, clearAdmin, Admin } from "@/lib/auth";
 import Sidebar from "@/components/Sidebar";
 import MobileHeader from "@/components/MobileHeader";
+import MobileNav from "@/components/MobileNav";
 
 export default function DashboardLayout({
   children,
@@ -47,9 +48,10 @@ export default function DashboardLayout({
     <div className="flex h-screen overflow-hidden bg-background">
       <Sidebar admin={admin} onLogout={handleLogout} />
       <MobileHeader admin={admin} onLogout={handleLogout} />
-      <div className="flex-1 md:ml-64 flex flex-col h-full overflow-y-auto pt-16 md:pt-0">
+      <div className="flex-1 md:ml-64 flex flex-col h-full overflow-y-auto pt-16 pb-16 md:pt-0 md:pb-0">
         {children}
       </div>
+      <MobileNav />
     </div>
   );
 }
